@@ -1,4 +1,3 @@
-cat > ~/devops/week07/README.md << 'EOF'
 # 7주차 - Docker Compose (방명록 + Redis + nginx)
 
 ## 이번 주에 한 것
@@ -70,4 +69,3 @@ compose.yaml에는 `${REDIS_PASSWORD}`처럼 빈칸만 남겨 두면
 `docker compose up -d` 한 줄로 네트워크, 볼륨, 컨테이너가 한 번에 만들어져서 편했다.
 YAML은 들여쓰기 한 칸만 틀려도 오류가 나서, 실행 전에 `docker compose config -q`로
 미리 검사하는 습관을 들여야겠다고 생각했다.
-EOF
