@@ -31,3 +31,6 @@ docker --version
 
 # 테스트용 hello-world 이미지 실행 (로컬에 없으면 Docker Hub에서 Pull 후 실행)
 docker run hello-world
+```
+
+결과 파일: [docker-version.txt](docker-version.txt), [docker-info.txt](docker-info.txt), [docker-run-hello-world.txt](docker-run-hello-world.txt), [docker-ps.txt](docker-ps.txt), [curl-result.txt](curl-result.txt), 캡처는 [images](images/) 폴더
