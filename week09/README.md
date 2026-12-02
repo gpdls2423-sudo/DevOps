@@ -12,7 +12,6 @@
 ## 2. 자가 치유 (Pod를 지우면 새 Pod가 생긴다)
 `kubectl delete pod`로 guestbook Pod 하나를 지우고, 다른 터미널에서 `kubectl get pods -w`로 지켜봤다.
 
-![자가 치유](images/self-heal.png)
 
 지운 Pod는 `Terminating`이 되고, 바로 새 이름의 Pod가 `Pending` → `Running`으로 만들어졌다.
 나는 "다시 살려라"는 명령을 하지 않았다. Deployment에 "Pod가 이 개수만큼 있어야 한다"고 선언만 했는데,
@@ -25,7 +24,6 @@ Deployment로 만든 Pod는 원하는 개수를 계속 유지해 준다는 차�
 ## 3. 쿠버네티스에서 뜬 내 방명록
 `kubectl port-forward deployment/guestbook 8080:5000`으로 접속했다.
 
-![방명록](images/browser.png)
 
 화면의 Pod/Host 배지에 Pod 이름이 나온다. 도커에서는 컨테이너 ID였는데 쿠버네티스에서는 Pod 이름이 hostname이 된다.
 Pod를 지우면 Pod는 다시 생기지만 port-forward 연결은 끊겨서 다시 실행해야 했다.
