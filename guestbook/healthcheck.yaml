@@ -1,0 +1,19 @@
+web:
+  depends_on:
+    redis:
+      condition: service_healthy
+  healthcheck:
+    test: ["CMD","python","-c",
+      "import urllib.request;
+      urllib.request.urlopen(
+      'http://localhost:5000/readyz')"]
+    interval: 5s
+    timeout: 3s
+    retries: 5
+
+redis:
+  healthcheck:
+    test: ["CMD","redis-cli","-a","${REDIS_PASSWORD}","ping"] #수업용
+    interval: 5s
+    timeout: 3s
+    retries: 5
