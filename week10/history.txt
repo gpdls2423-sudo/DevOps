@@ -1,0 +1,7 @@
+deployment.apps/guestbook 
+REVISION  CHANGE-CAUSE
+2         <none>
+5         v1 배포
+8         v1 배포
+9         v1로 롤백
+
