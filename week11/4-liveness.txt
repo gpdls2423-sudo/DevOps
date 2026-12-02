@@ -1,0 +1,39 @@
+$ kubectl patch deployment guestbook -p '{"spec":{"template":{"spec":{"containers":[{"name":"web","livenessProbe":{"httpGet":{"path":"/devops","port":5000},"periodSeconds":5,"failureThreshold":2}}]}}}}'
+deployment.apps/guestbook patched
+
+# 트러블슈팅 3단 루틴 ① get pods
+$ kubectl get pods -l app=guestbook
+NAME                        READY   STATUS    RESTARTS      AGE
+guestbook-7594b554b-gpdvj   1/1     Running   1 (7s ago)    52s
+guestbook-7594b554b-hbvq8   1/1     Running   1 (7s ago)    53s
+guestbook-7594b554b-sq2hl   1/1     Running   1 (15s ago)   61s
+guestbook-7594b554b-zvvcn   1/1     Running   1 (15s ago)   60s
+
+# ② describe (Events)
+$ kubectl describe pod/guestbook-7594b554b-zvvcn | grep -iE 'liveness probe failed|killing|back-off' | tail -5
+  Warning  Unhealthy  0s (x4 over 50s)   kubelet            spec.containers{web}: Liveness probe failed: HTTP probe failed with statuscode: 404
+  Normal   Killing    0s (x2 over 45s)   kubelet            spec.containers{web}: Container web failed liveness probe, will be restarted
+
+# ③ logs --previous (죽기 전 로그)
+$ kubectl logs pod/guestbook-7594b554b-zvvcn --previous --tail=5
+10.244.0.1 - - [02/Dec/2026 20:13:22] "GET /readyz HTTP/1.1" 200 -
+10.244.0.1 - - [02/Dec/2026 20:13:27] "GET /readyz HTTP/1.1" 200 -
+10.244.0.1 - - [02/Dec/2026 20:13:32] "GET /readyz HTTP/1.1" 200 -
+10.244.0.1 - - [02/Dec/2026 20:13:37] "GET /readyz HTTP/1.1" 200 -
+10.244.0.1 - - [02/Dec/2026 20:13:42] "GET /readyz HTTP/1.1" 200 -
+
+# ↓ 원복: 올바른 deployment.yaml 다시 적용
+$ kubectl apply -f guestbook/k8s/deployment.yaml
+deployment.apps/guestbook configured
+
+$ kubectl get pods -l app=guestbook
+NAME                         READY   STATUS        RESTARTS      AGE
+guestbook-5c84ffb58b-fth6z   1/1     Running       0             18s
+guestbook-5c84ffb58b-rnhnt   1/1     Running       0             18s
+guestbook-5c84ffb58b-xvkmq   1/1     Running       0             9s
+guestbook-5c84ffb58b-ztjf2   1/1     Running       0             9s
+guestbook-7594b554b-gpdvj    1/1     Terminating   1 (26s ago)   71s
+guestbook-7594b554b-hbvq8    1/1     Terminating   1 (26s ago)   72s
+guestbook-7594b554b-sq2hl    1/1     Terminating   1 (34s ago)   80s
+guestbook-7594b554b-zvvcn    1/1     Terminating   1 (34s ago)   79s
+
