@@ -1,0 +1,10 @@
+$ kubectl get configmap guestbook-config -o yaml | grep -A3 '^data'
+data:
+  APP_TITLE: 방명록 (k8s)
+  REDIS_HOST: redis
+  REDIS_PORT: "6379"
+
+$ kubectl exec deploy/guestbook -- printenv APP_TITLE THEME_COLOR
+방명록 (k8s)
+#2563eb
+

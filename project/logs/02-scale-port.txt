@@ -1,0 +1,8 @@
+$ kubectl get deploy guestbook
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE
+guestbook   4/4     4            4           27d
+
+$ kubectl get svc guestbook
+NAME        TYPE       CLUSTER-IP       EXTERNAL-IP   PORT(S)        AGE
+guestbook   NodePort   10.110.113.233   <none>        80:30080/TCP   20d
+

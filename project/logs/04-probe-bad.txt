@@ -1,0 +1,15 @@
+$ kubectl get pods -l app=guestbook
+NAME                         READY   STATUS    RESTARTS   AGE
+guestbook-5c84ffb58b-fth6z   1/1     Running   0          16m
+guestbook-5c84ffb58b-rnhnt   1/1     Running   0          16m
+guestbook-5c84ffb58b-xvkmq   1/1     Running   0          16m
+guestbook-5c84ffb58b-ztjf2   1/1     Running   0          16m
+
+$ kubectl describe pod/guestbook-5c84ffb58b-fth6z | grep -iE 'liveness|killing|restart|back-off' | tail -8
+Annotations:      kubectl.kubernetes.io/restartedAt: 2026-12-03T05:10:41+09:00
+    Restart Count:  0
+    Liveness:   http-get http://:5000/healthz delay=5s timeout=1s period=10s successThreshold=1 failureThreshold=3
+
+$ kubectl logs pod/guestbook-5c84ffb58b-fth6z --previous --tail=5
+Error from server (BadRequest): previous terminated container "web" in pod "guestbook-5c84ffb58b-fth6z" not found
+
