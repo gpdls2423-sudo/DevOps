@@ -1,0 +1,10 @@
+completed	success	docs: 1~13주차 README 정리	Build and Push Image	report/all-weeks	pull_request	46948692839	1m12s	2026-12-02T19:12:10Z
+completed	success	docs: 프로젝트 발표 README	Build and Push Image	report/project	pull_request	46946834682	1m19s	2026-12-02T19:03:40Z
+completed	success	fix/reports (#14)	Build and Push Image	main	push	46941937410	1m45s	2026-12-02T18:35:14Z
+completed	success	report/week09	Build and Push Image	report/week09	pull_request	46940044247	1m14s	2026-12-02T18:26:12Z
+completed	success	fix/reports	Build and Push Image	fix/reports	pull_request	46938473582	1m21s	2026-12-02T18:19:16Z
+completed	success	배포: 3d6de8f (#13)	Build and Push Image	main	push	45749799681	1m30s	2026-11-26T03:34:35Z
+completed	success	배포: 3d6de8f	Build and Push Image	ops/image-15eb06e	pull_request	45749598828	1m11s	2026-11-26T03:32:43Z
+completed	success	feature/title cicd (#12)	Build and Push Image	main	push	45746980999	1m19s	2026-11-26T03:08:27Z
+completed	success	feature/title cicd	Build and Push Image	feature/title-cicd	pull_request	45746787860	1m12s	2026-11-26T03:06:42Z
+completed	success	hello ConfigMap 삭제 (#11)	Build and Push Image	main	push	45745811002	1m19s	2026-11-26T02:57:36Z
