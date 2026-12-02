@@ -20,6 +20,8 @@ spec:
           envFrom:
             - configMapRef:
                 name: guestbook-config
+            - secretRef:
+                name: guestbook-secret
           readinessProbe:
             httpGet:
               path: /readyz
