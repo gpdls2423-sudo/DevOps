@@ -42,3 +42,15 @@ docker build -t guestbook:v1 .
 
 # 이미지 확인 및 실행
 docker run -d -p 8081:5000 --name gb guestbook:v1
+```
+
+### ② 태그 붙이고 ghcr.io에 푸시
+```bash
+docker tag guestbook:v1 ghcr.io/gpdls2423-sudo/guestbook:v1
+docker push ghcr.io/gpdls2423-sudo/guestbook:v1
+```
+
+## 4. 막혔던 것
+- 푸시한 내 이미지를 pull하니까 `denied`가 나왔다. ghcr.io 패키지는 기본이 **Private**이라서,
+  Package settings → Change visibility → **Public**으로 바꾸고 해결했다.
+- `Dockerfile.custom`에서 `FROM` 이미지 주소를 잘못 써서 빌드가 실패했다. 이미지 주소(레지스트리/사용자/이름:태그)를 정확히 맞추고 해결했다.

@@ -1,0 +1,7 @@
+NAME                         READY   STATUS              RESTARTS   AGE
+guestbook-7cb9f66987-2t778   1/1     Running             0          7m31s
+guestbook-7cb9f66987-9xw2z   0/1     ContainerCreating   0          1s
+guestbook-7cb9f66987-b7bcg   1/1     Running             0          6d14h
+guestbook-7cb9f66987-qtl2h   1/1     Running             0          7m23s
+guestbook-7cb9f66987-tp6hr   1/1     Running             0          6d14h
+lb-check                     0/1     Completed           0          20d
