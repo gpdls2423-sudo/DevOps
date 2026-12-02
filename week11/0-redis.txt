@@ -1,0 +1,8 @@
+$ kubectl apply -f guestbook/k8s/redis.yaml
+deployment.apps/redis created
+service/redis created
+
+$ kubectl get pods,svc -l app=redis
+NAME                         READY   STATUS    RESTARTS   AGE
+pod/redis-57d7f66958-mnvl2   1/1     Running   0          18s
+

@@ -1,0 +1,17 @@
+$ kubectl patch configmap guestbook-config --type merge -p '{"data":{"THEME_COLOR":"#2563eb"}}'
+configmap/guestbook-config patched
+
+$ kubectl get configmap guestbook-config -o jsonpath='{.data.THEME_COLOR}'; echo
+#2563eb
+
+# ↓ ConfigMap은 바뀌었는데 Pod 안의 값은 아직 옛날 값
+$ kubectl exec deploy/guestbook -- printenv THEME_COLOR
+#16a34a
+
+$ kubectl rollout restart deployment guestbook
+deployment.apps/guestbook restarted
+
+# ↓ 재시작 후 새 Pod는 새 값을 읽음
+$ kubectl exec deploy/guestbook -- printenv THEME_COLOR
+#2563eb
+

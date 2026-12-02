@@ -1,0 +1,32 @@
+$ kubectl scale deployment redis --replicas=0
+deployment.apps/redis scaled
+
+$ kubectl get pods
+NAME                         READY   STATUS      RESTARTS   AGE
+guestbook-5c84ffb58b-4wlp9   0/1     Running     0          51s
+guestbook-5c84ffb58b-7zct4   0/1     Running     0          51s
+guestbook-5c84ffb58b-m9pfm   0/1     Running     0          58s
+guestbook-5c84ffb58b-sbrdv   0/1     Running     0          59s
+lb-check                     0/1     Completed   0          20d
+
+$ kubectl get endpoints guestbook
+Warning: v1 Endpoints is deprecated in v1.33+; use discovery.k8s.io/v1 EndpointSlice
+NAME        ENDPOINTS   AGE
+guestbook               20d
+
+$ kubectl describe pod/guestbook-5c84ffb58b-4wlp9 | grep -iE 'readiness probe failed' | tail -3
+  Warning  Unhealthy  1s (x7 over 26s)  kubelet            spec.containers{web}: Readiness probe failed: HTTP probe failed with statuscode: 503
+
+# ↓ Redis 원복
+$ kubectl scale deployment redis --replicas=1
+deployment.apps/redis scaled
+
+$ kubectl get pods
+NAME                         READY   STATUS      RESTARTS   AGE
+guestbook-5c84ffb58b-4wlp9   1/1     Running     0          93s
+guestbook-5c84ffb58b-7zct4   1/1     Running     0          93s
+guestbook-5c84ffb58b-m9pfm   1/1     Running     0          100s
+guestbook-5c84ffb58b-sbrdv   1/1     Running     0          101s
+lb-check                     0/1     Completed   0          20d
+redis-57d7f66958-wf7fb       1/1     Running     0          41s
+

@@ -1,0 +1,48 @@
+$ kubectl apply -f guestbook/k8s/deployment.yaml
+deployment.apps/guestbook configured
+
+$ kubectl rollout status deployment/guestbook --timeout=180s
+Waiting for deployment spec update to be observed...
+Waiting for deployment "guestbook" rollout to finish: 1 out of 4 new replicas have been updated...
+Waiting for deployment "guestbook" rollout to finish: 1 out of 4 new replicas have been updated...
+Waiting for deployment "guestbook" rollout to finish: 2 out of 4 new replicas have been updated...
+Waiting for deployment "guestbook" rollout to finish: 2 out of 4 new replicas have been updated...
+Waiting for deployment "guestbook" rollout to finish: 2 out of 4 new replicas have been updated...
+Waiting for deployment "guestbook" rollout to finish: 3 out of 4 new replicas have been updated...
+Waiting for deployment "guestbook" rollout to finish: 3 out of 4 new replicas have been updated...
+Waiting for deployment "guestbook" rollout to finish: 3 out of 4 new replicas have been updated...
+Waiting for deployment "guestbook" rollout to finish: 3 out of 4 new replicas have been updated...
+Waiting for deployment "guestbook" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "guestbook" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "guestbook" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "guestbook" rollout to finish: 3 of 4 updated replicas are available...
+deployment "guestbook" successfully rolled out
+
+$ kubectl logs -l app=guestbook --tail=20 | grep Redis
+[INFO] Redis 연결 성공: redis:6379
+[INFO] Redis 연결 성공: redis:6379
+[INFO] Redis 연결 성공: redis:6379
+[INFO] Redis 연결 성공: redis:6379
+
+$ kubectl exec deploy/guestbook -- printenv APP_TITLE THEME_COLOR REDIS_HOST
+방명록 (k8s)
+#16a34a
+redis
+
+$ kubectl describe deploy guestbook | grep -E 'Liveness|Readiness'
+    Liveness:   http-get http://:5000/healthz delay=5s timeout=1s period=10s successThreshold=1 failureThreshold=3
+    Readiness:  http-get http://:5000/readyz delay=3s timeout=1s period=5s successThreshold=1 failureThreshold=3
+
+$ kubectl get pods
+NAME                         READY   STATUS        RESTARTS   AGE
+guestbook-6b6c8b586b-b9qvs   1/1     Running       0          18s
+guestbook-6b6c8b586b-dmvwv   1/1     Running       0          12s
+guestbook-6b6c8b586b-g7946   1/1     Running       0          10s
+guestbook-6b6c8b586b-j2lqn   1/1     Running       0          19s
+guestbook-7cb9f66987-49zm5   1/1     Terminating   0          56m
+guestbook-7cb9f66987-qmffn   1/1     Terminating   0          104m
+guestbook-7cb9f66987-szgj9   1/1     Terminating   0          104m
+guestbook-7cb9f66987-xg49r   1/1     Terminating   0          104m
+lb-check                     0/1     Completed     0          20d
+redis-57d7f66958-mnvl2       1/1     Running       0          43s
+
