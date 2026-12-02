@@ -1,0 +1,11 @@
+$ kubectl get pods -l app=guestbook
+NAME                         READY   STATUS    RESTARTS   AGE
+guestbook-5c84ffb58b-fth6z   1/1     Running   0          13m
+guestbook-5c84ffb58b-rnhnt   1/1     Running   0          13m
+guestbook-5c84ffb58b-xvkmq   1/1     Running   0          12m
+guestbook-5c84ffb58b-ztjf2   1/1     Running   0          12m
+
+$ kubectl describe deploy guestbook | grep -E 'Liveness|Readiness'
+    Liveness:   http-get http://:5000/healthz delay=5s timeout=1s period=10s successThreshold=1 failureThreshold=3
+    Readiness:  http-get http://:5000/readyz delay=3s timeout=1s period=5s successThreshold=1 failureThreshold=3
+

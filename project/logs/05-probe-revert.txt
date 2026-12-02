@@ -1,0 +1,19 @@
+$ git log --oneline -6
+92ab30f Revert "실험: liveness 경로를 일부러 틀리게 (#26)" (#27)
+0b25fd7 실험: liveness 경로를 일부러 틀리게 (#26)
+de1b8db 설정: readiness, liveness probe 추가 (#25)
+872be57 설정: replicas 3, NodePort 30090 (#24)
+83315b2 설정: ConfigMap으로 APP_TITLE, THEME_COLOR 변경 (#23)
+cbf2102 week11: ConfigMap, Secret, probe (#22)
+
+$ kubectl get pods -l app=guestbook
+NAME                         READY   STATUS    RESTARTS   AGE
+guestbook-5c84ffb58b-fth6z   1/1     Running   0          20m
+guestbook-5c84ffb58b-rnhnt   1/1     Running   0          20m
+guestbook-5c84ffb58b-xvkmq   1/1     Running   0          20m
+guestbook-5c84ffb58b-ztjf2   1/1     Running   0          20m
+
+$ kubectl get application -n argocd
+NAME        SYNC STATUS   HEALTH STATUS
+guestbook   OutOfSync     Healthy
+

@@ -1,0 +1,44 @@
+$ kubectl get application -n argocd
+NAME        SYNC STATUS   HEALTH STATUS
+guestbook   OutOfSync     Healthy
+
+$ kubectl get deploy,svc,pods
+NAME                        READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/guestbook   4/4     4            4           27d
+deployment.apps/redis       1/1     1            1           5m28s
+
+NAME                 TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)        AGE
+service/guestbook    NodePort    10.110.113.233   <none>        80:30080/TCP   20d
+service/kubernetes   ClusterIP   10.96.0.1        <none>        443/TCP        27d
+service/redis        ClusterIP   10.104.15.113    <none>        6379/TCP       5m28s
+
+NAME                             READY   STATUS      RESTARTS   AGE
+pod/guestbook-5c84ffb58b-fth6z   1/1     Running     0          74s
+pod/guestbook-5c84ffb58b-rnhnt   1/1     Running     0          74s
+pod/guestbook-5c84ffb58b-xvkmq   1/1     Running     0          65s
+pod/guestbook-5c84ffb58b-ztjf2   1/1     Running     0          65s
+pod/lb-check                     0/1     Completed   0          20d
+pod/redis-57d7f66958-wf7fb       1/1     Running     0          3m34s
+
+$ kubectl get application -n argocd
+NAME        SYNC STATUS   HEALTH STATUS
+guestbook   OutOfSync     Healthy
+
+$ kubectl get deploy,svc,pods
+NAME                        READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/guestbook   4/4     4            4           27d
+deployment.apps/redis       1/1     1            1           9m50s
+
+NAME                 TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)        AGE
+service/guestbook    NodePort    10.110.113.233   <none>        80:30080/TCP   20d
+service/kubernetes   ClusterIP   10.96.0.1        <none>        443/TCP        27d
+service/redis        ClusterIP   10.104.15.113    <none>        6379/TCP       9m50s
+
+NAME                             READY   STATUS      RESTARTS   AGE
+pod/guestbook-5c84ffb58b-fth6z   1/1     Running     0          5m36s
+pod/guestbook-5c84ffb58b-rnhnt   1/1     Running     0          5m36s
+pod/guestbook-5c84ffb58b-xvkmq   1/1     Running     0          5m27s
+pod/guestbook-5c84ffb58b-ztjf2   1/1     Running     0          5m27s
+pod/lb-check                     0/1     Completed   0          20d
+pod/redis-57d7f66958-wf7fb       1/1     Running     0          7m56s
+
