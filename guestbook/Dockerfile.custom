@@ -1,0 +1,3 @@
+FROM ghcr.io/chanwoo03/guestbook:v1
+ENV APP_TITLE="방명록" \
+    THEMA_COLOR="#7C9A82"
