@@ -1,0 +1,6 @@
+NAME                         READY   STATUS      RESTARTS   AGE
+guestbook-7cb9f66987-q6fvj   1/1     Running     0          47m
+guestbook-7cb9f66987-qmffn   1/1     Running     0          47m
+guestbook-7cb9f66987-szgj9   1/1     Running     0          48m
+guestbook-7cb9f66987-xg49r   1/1     Running     0          48m
+lb-check                     0/1     Completed   0          20d

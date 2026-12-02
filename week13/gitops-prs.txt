@@ -1,0 +1,6 @@
+0f29ec0 Argo CD Application 기록 (#9)
+bb6a206 배포: 3d6de8f (#13)
+3d6de8f feature/title cicd (#12)
+d087c0b hello ConfigMap 삭제 (#11)
+433ea66 hello ConfigMap 추가 (#10)
+95586e8 ops/scale four (#8)
