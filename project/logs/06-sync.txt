@@ -1,0 +1,16 @@
+$ kubectl get application -n argocd
+NAME        SYNC STATUS   HEALTH STATUS
+guestbook   Synced        Progressing
+
+$ kubectl get deploy guestbook
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE
+guestbook   3/3     1            3           27d
+
+$ kubectl get svc guestbook
+NAME        TYPE       CLUSTER-IP       EXTERNAL-IP   PORT(S)        AGE
+guestbook   NodePort   10.110.113.233   <none>        80:30090/TCP   20d
+
+$ kubectl exec deploy/guestbook -- printenv APP_TITLE THEME_COLOR
+방명록 (k8s)
+#2563eb
+
