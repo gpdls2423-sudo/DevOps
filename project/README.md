@@ -1,7 +1,7 @@
 # 🚀 방명록 (DevOps) - 프로젝트 완주 기록
 
 > 👤 김혜인 · B반 · DevOps 2026-2
-> 📎 발표 자료: [김혜인_DevOps_발표.pdf](김혜인_DevOps_발표.pdf)
+> 📎 발표 자료: [김혜인_DevOps_발표.pdf](김혜인_DevOps_발표_.pdf)
 
 ---
 
@@ -99,21 +99,6 @@ Python / Flask, Redis, Docker, ghcr.io, Kubernetes (minikube), GitHub Actions, A
 | 조치 | ConfigMap에 `REDIS_HOST`, `REDIS_PORT: "6379"`, Deployment에 `secretRef`를 다시 넣는 PR #30 |
 | 결과 | 새 Pod `Running`, 화면에 **"김혜인의 방명록"**, 보라색, 저장소 Redis |
 
-### ③ ConfigMap을 바꿨는데 화면이 그대로 (11주차)
-| 단계 | 내용 |
-|---|---|
-| 증상 | `THEME_COLOR`를 초록 → 파랑으로 바꿨는데 화면 그대로 |
-| 확인 | ConfigMap은 `#2563eb`, `kubectl exec ... printenv THEME_COLOR`는 `#16a34a` |
-| 원인 | 환경 변수는 Pod가 시작할 때 한 번만 읽음 |
-| 조치 | `kubectl rollout restart deployment guestbook` |
-| 결과 | 새 Pod에서 `#2563eb` |
-
-### ④ probe 일부러 틀리기 (11주차)
-| | readiness 실패 (Redis 0개) | liveness 실패 (경로 `/devops`) |
-|---|---|---|
-| 증상 | `READY 0/1`, RESTARTS 0 | `1/1`인데 RESTARTS 1 |
-| 확인 | `Readiness probe failed ... 503`, endpoints 비어 있음 | `Liveness probe failed ... 404`, `will be restarted` |
-| 조치 | `kubectl scale deployment redis --replicas=1` | 원래 deployment.yaml 다시 `apply` |
 
 ## 💭 8. 도구별 느낀 점
 - **Docker / Compose**: "내 컴퓨터에선 되는데"가 사라짐. "켜짐(Started)"과 "준비됨(Healthy)"이 다르다는 걸 배움
