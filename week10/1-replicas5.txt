@@ -1,0 +1,7 @@
+NAME                        READY   STATUS    RESTARTS      AGE
+guestbook-c94b89cd8-5fzwr   1/1     Running   0             15s
+guestbook-c94b89cd8-8szkd   1/1     Running   0             2m6s
+guestbook-c94b89cd8-rkrll   1/1     Running   0             117s
+guestbook-c94b89cd8-xcz86   1/1     Running   0             15s
+guestbook-c94b89cd8-zvqmw   1/1     Running   0             110s
+redis-57d7f66958-l5jpr      1/1     Running   2 (49m ago)   5d

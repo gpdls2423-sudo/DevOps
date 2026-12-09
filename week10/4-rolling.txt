@@ -1,0 +1,14 @@
+$ kubectl get rs
+NAME                   DESIRED   CURRENT   READY   AGE
+guestbook-5947f46df7   3         3         0       10m
+guestbook-6cf7c7bbd4   0         0         0       5d
+guestbook-c94b89cd8    4         4         4       13m
+redis-57d7f66958       1         1         1       5d
+
+$ kubectl rollout history deployment/guestbook
+deployment.apps/guestbook 
+REVISION  CHANGE-CAUSE
+1         v1: 롤백 완료
+4         v2로 롤링 업데이트 (v3는 이미지가 없어서 실패)
+5         v3로 롤링 업데이트
+
