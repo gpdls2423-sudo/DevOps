@@ -1,0 +1,15 @@
+NAME                        READY   STATUS    RESTARTS      AGE
+guestbook-c94b89cd8-5fzwr   1/1     Running   0             20s
+guestbook-c94b89cd8-8szkd   1/1     Running   0             2m11s
+guestbook-c94b89cd8-rkrll   1/1     Running   0             2m2s
+guestbook-c94b89cd8-xcz86   1/1     Running   0             20s
+guestbook-c94b89cd8-zvqmw   1/1     Running   0             115s
+redis-57d7f66958-l5jpr      1/1     Running   2 (49m ago)   5d
+pod "guestbook-c94b89cd8-5fzwr" deleted from default namespace
+NAME                        READY   STATUS    RESTARTS      AGE
+guestbook-c94b89cd8-8szkd   1/1     Running   0             2m54s
+guestbook-c94b89cd8-rkrll   1/1     Running   0             2m45s
+guestbook-c94b89cd8-rr2xg   1/1     Running   0             43s
+guestbook-c94b89cd8-xcz86   1/1     Running   0             63s
+guestbook-c94b89cd8-zvqmw   1/1     Running   0             2m38s
+redis-57d7f66958-l5jpr      1/1     Running   2 (50m ago)   5d
